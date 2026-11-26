@@ -1,3 +1,5 @@
+using Xamarin.KotlinX.Coroutines.Channels;
+
 namespace KatalogMobilny;
 
 public partial class NewProductPage : ContentPage
@@ -5,6 +7,7 @@ public partial class NewProductPage : ContentPage
     private int licznik = 0;
     public NewProductPage()
     {
+        Produkt p = new Produkt("Procesor Intel", 999.99, "Elektronika", 10);
         InitializeComponent();
     }
 
@@ -21,6 +24,11 @@ public partial class NewProductPage : ContentPage
         if (!int.TryParse(IloscEntry.Text, out int ilosc))
         {
             EtykietaWyniku.Text = "Niepoprawna ilość!"; //wyświetlamy komunikat o błędzie
+            return; //wychodzimy z metody, nie wykonujemy dalszych instrukcji
+        }
+        if (cena < 0 || ilosc < 0)
+        {
+            EtykietaWyniku.Text = "Cena i ilość nie mogą być ujemne!"; //wyświetlamy komunikat o błędzie
             return; //wychodzimy z metody, nie wykonujemy dalszych instrukcji
         }
         //jeśli doszlimy tutaj to znaczy, że poprawnie odczytaliśmy cenę i ilość
@@ -71,5 +79,38 @@ public partial class NewProductPage : ContentPage
     private void KategoriaPicker_SelectedIndexChanged(object sender, EventArgs e)
     {
         EtykietaWyniku.Text = $"Wybrano kategorię: {KategoriaPicker.SelectedItem}";
+    }
+
+    private void CenaEntry_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        //jeśli chcielibyście wiedzieć który elementy wysłał zdarzenie
+        Entry s = (Entry)sender;
+        if (double.TryParse(s.Text, out double wartosc))
+        {
+            //nie wiem czy to cena czy ilosc ale sprawdze czy jest ujemna
+            if (wartosc < 0)
+            {
+                //jeżeli jest ujemna to podświetle na czerwono
+                s.BackgroundColor = Colors.Red;
+                return;
+            }
+            else
+            {
+                //jeżeli jest dodatnia to podświetle na zielono
+                s.BackgroundColor = Colors.Green;
+            }
+        }
+
+        if (!double.TryParse(CenaEntry.Text, out double cena))
+        {
+            EtykietaWartosc.Text = $"Niepoprawna cena!";
+            return;
+        }
+        if (!int.TryParse(IloscEntry.Text, out int ilosc))
+        {
+            EtykietaWartosc.Text = $"Niepoprawna ilość!";
+            return;
+        }
+        EtykietaWartosc.Text = $"Wartość produktu: {cena * ilosc}";
     }
 }
