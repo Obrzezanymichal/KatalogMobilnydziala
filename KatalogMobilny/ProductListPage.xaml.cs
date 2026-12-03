@@ -16,13 +16,32 @@ public partial class ProductListPage : ContentPage
         ProductCountLabel.Text = $"Produktów: {produkty.Count}";
     }
 
-    private async void ProductSelected(object sender, SelectionChangedEventArgs e)
+    private /*async*/ void ProductSelected(object sender, SelectionChangedEventArgs e)
     {
+        //if(e.CurrentSelection.FirstOrDefault() is Produkt selectedProduct)
+        //{
+        //    await DisplayAlertAsync("Wybrano", 
+        //                            $"Wybrano produkt: {selectedProduct.Nazwa}", 
+        //                            "OK");
+        //}
         if (e.CurrentSelection.FirstOrDefault() is Produkt selectedProduct)
         {
-            await DisplayAlertAsync("Wybrano",
-                                    $"Wybrano produkt: {selectedProduct.Nazwa}",
-                                    "OK");
+            SelectedProductLabel.Text = $"Wybrano produkt: {selectedProduct.Nazwa}";
         }
+        else
+        {
+            SelectedProductLabel.Text = "Wybrany produkt: Brak";
+        }
+    }
+
+    private void AddProduct(object sender, EventArgs e)
+    {
+        int licznik = produkty.Count + 1;
+        produkty.Add(new Produkt($"Nowy produkt {licznik}", 0, "Kategoria", 0));
+        RefreshCounter();
+    }
+    private void RefreshCounter()
+    {
+        ProductCountLabel.Text = $"Produktów: {produkty.Count}";
     }
 }
