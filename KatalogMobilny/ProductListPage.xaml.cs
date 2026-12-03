@@ -23,7 +23,7 @@ public partial class ProductListPage : ContentPage
         //    await DisplayAlertAsync("Wybrano", 
         //                            $"Wybrano produkt: {selectedProduct.Nazwa}", 
         //                            "OK");
-        //}
+        //}   
         if (e.CurrentSelection.FirstOrDefault() is Produkt selectedProduct)
         {
             SelectedProductLabel.Text = $"Wybrano produkt: {selectedProduct.Nazwa}";

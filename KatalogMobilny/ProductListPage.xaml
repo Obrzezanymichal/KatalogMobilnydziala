@@ -9,14 +9,12 @@
 			<RowDefinition Height="*" />
 			<RowDefinition Height="Auto" />
 		</Grid.RowDefinitions>
-		<!-- kolumn nie definiujemy bo bedzie tylko jedna -->
 		<Label Grid.Row="0" Text="Katalog produktów"
            FontSize="Large" FontAttributes="Bold"
            HorizontalOptions="Center" />
 		<CollectionView Grid.Row="1" x:Name="ProductCollectionView"
                         SelectionMode="Single"
                         SelectionChanged="ProductSelected">
-			<!-- jeśli lista jest pusta: -->
 			<CollectionView.EmptyView>
 				<Label Text="Brak produktów do wyświetlenia"
                        HorizontalOptions="Center"
@@ -33,11 +31,6 @@
 		</VerticalStackLayout>
 	</Grid>
 	<!--
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
     -->
 </ContentPage>
