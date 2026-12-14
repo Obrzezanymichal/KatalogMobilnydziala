@@ -1,17 +1,12 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
-namespace KatalogMobilny
+﻿namespace KatalogMobilny
 {
-    public partial class App : Application
+    public partial class AppShell : Shell
     {
-        public App()
+        public AppShell()
         {
             InitializeComponent();
-        }
-
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new AppShell());
+            //zarejestujemy sobie stronę nowego produktu
+            Routing.RegisterRoute(nameof(NewProductPage), typeof(NewProductPage));
         }
     }
 }
